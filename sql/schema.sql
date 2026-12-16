@@ -31,8 +31,8 @@ SELECT
 FROM runs
 GROUP BY day;
 
--- Example query: list days flagged as out-of-control (|mean - 180| > 2 gsm)
+-- Example query: days beyond the Phase I X-bar limits (177.64 - 181.94 gsm)
 -- SELECT day, mean_gsm, scrap_pct
 -- FROM daily_yield
--- WHERE ABS(mean_gsm - 180) > 2
+-- WHERE mean_gsm > 181.94 OR mean_gsm < 177.64
 -- ORDER BY day;

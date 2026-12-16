@@ -1,10 +1,18 @@
-,0
-n_runs,2400.0
+,value
+n_runs,2400
 scrap_rate_pct,3.29
-xbar_bar,180.884
-r_bar,14.296
-UCL_x,183.072
-LCL_x,178.697
-n_out_of_control_days,4.0
-first_ooc_day,11.0
-cpk_baseline,0.664
+plant_wide_mean_gsm,180.88
+phase1_center_gsm,179.79
+UCL_x,181.94
+LCL_x,177.64
+rule1_days,42 43 45 46 48 53 55 57 58 60 65 67 69 74 77 78
+rule4_days_count,32
+cusum_change_day,42
+mean_gsm_before,179.87
+mean_gsm_after,181.95
+mean_visc_before,4197.0
+mean_visc_after,4354.0
+welch_p_coat_weight,1.1e-47
+welch_p_viscosity,1.4e-176
+daily_visc_vs_weight_r,0.89
+cpk_baseline,0.66

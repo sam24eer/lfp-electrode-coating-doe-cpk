@@ -1,11 +1,11 @@
 # Work Instruction WI-COAT-002, Rev B — LFP Cathode Slurry Coating
 
-**Owner:** Process Engineering  **Effective:** 2026-11-01  **Supersedes:** Rev A (2026-07-15)
+**Owner:** Process Engineering  **Effective:** 2026-12-15  **Supersedes:** Rev A (2026-07-15)
 
 ## 1. Purpose
 Standard operating procedure for coating LFP cathode slurry onto aluminum current collector
 foil on Coater Line 2. Rev B tightens the operating window based on the DOE completed
-2026-10, which identified the speed x oven-temperature interaction as the dominant
+2026-12, which identified the speed x oven-temperature interaction as the dominant
 driver of coat-weight variation.
 
 ## 2. Scope
@@ -46,6 +46,6 @@ Rework Instruction WI-REW-004. Coat weight outside those bounds is scrap.
 3. Shift Lead opens an NCR in MES; Process Engineer dispositions within 1 hour.
 
 ## 9. Change History
-- **Rev B (2026-11-01):** Tightened solids, speed, oven-temp windows per DOE;
+- **Rev B (2026-12-15):** Tightened solids, speed, oven-temp windows per DOE;
   added incoming-viscosity gate at 4,100 - 4,300 cP.
 - **Rev A (2026-07-15):** Initial release.

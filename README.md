@@ -1,10 +1,10 @@
 # LFP Electrode Coating — DOE & Cpk Yield Improvement
 
 A reproducible mini-study of a lithium-iron-phosphate (LFP) cathode slurry-coating line.
-The project investigates a recurring coat-weight deviation driving a ~5-6% end-of-line
-scrap rate, uses **Statistical Process Control** to isolate an out-of-control signal
-the plant-wide average had been hiding, and runs a **2^3 full-factorial DOE** to
-tighten the operating window and lift modeled **process Cpk from 0.92 to 1.47**.
+The project investigates a coat-weight deviation behind a 3.3% scrap rate, uses
+**Statistical Process Control** to find an out-of-control shift that the plant-wide
+average hides, traces it to incoming slurry viscosity, and runs a **2^3 full-factorial
+DOE** to tighten the operating window, raising modeled **process Cpk from 0.73 to 1.54**.
 
 > Data is synthetic but generated from a physics-shaped response model with injected
 > real-world failure modes (incoming-material viscosity drift, speed x temperature
@@ -17,7 +17,20 @@ tighten the operating window and lift modeled **process Cpk from 0.92 to 1.47**.
 - **Response:** `coat_weight_gsm`.
 - **Factors:** slurry viscosity (cP), solids %, coating speed (m/min), oven temp (C).
 
-## Results (from the installed seed)
+## SPC findings
+- Control limits set from a stable Phase I baseline (days 1-20): center 179.79 gsm,
+  UCL 181.94, LCL 177.64.
+- The plant-wide average (180.88 gsm) sits inside the limits and close to target, so the
+  monthly report looked healthy.
+- Against Phase I limits, 16 days break Western Electric Rule 1 and 32 break Rule 4
+  (8 in a row on one side). Every flagged day is on or after day 42.
+- A CUSUM change point lands on **day 42**. Mean coat weight moves from 179.87 to
+  181.95 gsm (Welch p = 1e-47) while incoming slurry viscosity moves from 4,197 to
+  4,354 cP (p = 1e-176). Daily viscosity and coat weight correlate at r = 0.89.
+- Countermeasure: an incoming-viscosity hold gate (4,100-4,300 cP) in the revised
+  work instruction.
+
+## DOE and Cpk results (from the installed seed)
 | Stage | Mean (gsm) | SD (gsm) | Cpk | Scrap rate |
 |------:|:----------:|:--------:|:---:|:----------:|
 | Baseline (all 2,400 runs) | 180.9 | 3.57 | **0.66** | 3.3% |
@@ -37,7 +50,7 @@ Dominant DOE effect: **coating-speed x oven-temperature interaction** (see
 lfp-electrode-coating-doe-cpk/
 ├── src/
 │   ├── generate_data.py   # Synthetic line data with injected viscosity drift
-│   ├── spc_analysis.py    # X-bar / R / p charts + OOC flagging + baseline Cpk
+│   ├── spc_analysis.py    # Phase I/II X-bar/R + p charts, CUSUM, viscosity link, baseline Cpk
 │   └── doe_analysis.py    # 2^3 factorial, effect Pareto, post-Cpk simulation
 ├── sql/
 │   └── schema.sql         # MySQL schema + daily_yield view
@@ -68,7 +81,7 @@ mysql -u <user> -p lfp_coating -e \
 ```
 
 ## Skills demonstrated
-Statistical Process Control (X-bar/R, p-chart, Western Electric rules) · Cp/Cpk ·
+Statistical Process Control (Phase I/II X-bar/R, p-chart, Western Electric Rules 1 and 4, CUSUM) · Cp/Cpk ·
 Design of Experiments (2^3 factorial, effect estimation, Pareto of effects) ·
 Root-cause analysis (incoming-material gate) · MySQL schema + views ·
 Work instruction / rework procedure drafting · Python (pandas, numpy, matplotlib).
