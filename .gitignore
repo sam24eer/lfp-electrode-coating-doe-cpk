@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.ipynb_checkpoints/
+
+# Local tooling — do not publish
+.claude/
+.claude-*/
+.claude-flow/
+.anthropic/
+.swarm/
+.hive-mind/
+memory/
+CLAUDE.md
