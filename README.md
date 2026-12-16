@@ -20,7 +20,7 @@ tighten the operating window and lift modeled **process Cpk from 0.92 to 1.47**.
 ## Results (from the installed seed)
 | Stage | Mean (gsm) | SD (gsm) | Cpk | Scrap rate |
 |------:|:----------:|:--------:|:---:|:----------:|
-| Baseline (all 2,400 runs) | 180.9 | 3.98 | **0.66** | 3.3% |
+| Baseline (all 2,400 runs) | 180.9 | 3.57 | **0.66** | 3.3% |
 | Pre-countermeasure (sim, 5k runs)  | 180.9 | 3.24 | **0.73** | 1.7% |
 | Post-countermeasure (sim, 5k runs) | 179.5 | 1.62 | **1.54** | 0.0% |
 
